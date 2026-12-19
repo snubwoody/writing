@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from "astro";
+import Layout from "@layouts/Layout.astro";
+import { getCollection, getEntry, render } from "astro:content";
+import { parse } from "astro:schema";
+
+export const getStaticPaths: GetStaticPaths = async () => {
+    const articles = await getCollection("articles");
+
+    return articles.map((a) => {
+        const date = Temporal.PlainDate.from(a.data.published)
+            .toPlainYearMonth()
+            .toString();
+        const parts = date.split("-");
+        const year = parts[0];
+        const month = parts[1];
+        return {
+            params: { article: a.id, year, month },
+        };
+    });
+};
+
+const { article } = Astro.params;
+
+const post = await getEntry("articles", article);
+const { Content } = await render(post);
+---
+
+<Layout>
+    <Content />
+</Layout>
