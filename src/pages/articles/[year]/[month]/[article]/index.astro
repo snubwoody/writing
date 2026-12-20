@@ -41,7 +41,11 @@ const { Content } = await render(post);
     <main>
         <header class="mb-2 space-y-1">
             <h1 class="text-xl md:text-5xl font-medium">{post.data.title}</h1>
-            <p>{date}</p>
+            <div class="flex gap-1 items-center text-text-muted">
+                <p class="text-text-muted">Wakunguma Kalimukwa</p>
+                <div>—</div>
+                <p class="text-text-muted">{date}</p>
+            </div>
         </header>
         <article>
             <Content />
