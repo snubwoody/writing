@@ -6,8 +6,8 @@ const articles = defineCollection({
     loader: glob({ pattern: "*.md", base: "./src/articles" }),
     schema: () =>
         z.object({
-          title: z.string(),
-          published: z.string()
+            title: z.string(),
+            published: z.string(),
         }),
 });
 
