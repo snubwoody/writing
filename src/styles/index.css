@@ -19,10 +19,7 @@
     --color-neutral-950: hsl(0, 0%, 5%);
 
     --color-pine-teal: #00524b;
-    --color-brick-orange: #ebbcba;
-    --color-ink-black: #0c1012;
     --color-porcelain: #f7f7f2;
-    --color-ivory: #fbffeb;
 
     --color-accent: var(--color-pine-teal);
     --color-page: var(--color-porcelain);
