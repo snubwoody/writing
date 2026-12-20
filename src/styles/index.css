@@ -3,6 +3,8 @@
 @theme {
     --spacing: 8px;
 
+    --font-sans: var(--font-work-sans);
+
     --color-neutral-25: hsl(0, 0%, 98%);
     --color-neutral-50: hsl(0, 0%, 95%);
     --color-neutral-100: hsl(0, 0%, 90%);
