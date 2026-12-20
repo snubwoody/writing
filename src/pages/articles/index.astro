@@ -1,0 +1,41 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { getCollection } from "astro:content";
+
+const articles = await getCollection("articles");
+
+const formatter = new Intl.DateTimeFormat("default", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+});
+
+function formatDate(date: string): string {
+    return formatter.format(Temporal.PlainDate.from(date));
+}
+
+function createPostURL(id: string, published: string): string {
+    const date = Temporal.PlainDate.from(published);
+    const parts = date.toPlainYearMonth().toString().split("-");
+    const year = parts[0];
+    const month = parts[1];
+    return `/articles/${year}/${month}/${id}`;
+}
+---
+
+<Layout title="Browse Articles">
+    <ul>
+        {articles.map((post) => {
+            return (
+                <li>
+                    <a href={createPostURL(post.id, post.data.published)}>
+                        <h2 class="text-lg font-medium underline">
+                            {post.data.title}
+                        </h2>
+                        <p class="text-sm">{formatDate(post.data.published)}</p>
+                    </a>
+                </li>
+            );
+        })}
+    </ul>
+</Layout>

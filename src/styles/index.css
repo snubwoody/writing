@@ -3,7 +3,46 @@
 @theme {
     --spacing: 8px;
 
-    --color-background: #f7f7f2;
-    --color-accent: #1882e0;
-    --color-surface0: #f0f0ec;
+    --color-neutral-25: hsl(0, 0%, 98%);
+    --color-neutral-50: hsl(0, 0%, 95%);
+    --color-neutral-100: hsl(0, 0%, 90%);
+    --color-neutral-200: hsl(0, 0%, 80%);
+    --color-neutral-300: hsl(0, 0%, 70%);
+    --color-neutral-400: hsl(0, 0%, 60%);
+    --color-neutral-500: hsl(0, 0%, 50%);
+    --color-neutral-600: hsl(0, 0%, 40%);
+    --color-neutral-700: hsl(0, 0%, 30%);
+    --color-neutral-800: hsl(0, 0%, 20%);
+    --color-neutral-900: hsl(0, 0%, 10%);
+    --color-neutral-950: hsl(0, 0%, 5%);
+
+    --color-pine-teal: #00524b;
+    --color-brick-orange: #ebbcba;
+    --color-ink-black: #0c1012;
+    --color-porcelain: #f7f7f2;
+    --color-ivory: #fbffeb;
+
+    --color-accent: var(--color-pine-teal);
+    --color-page: var(--color-porcelain);
+
+    --color-text-neutral: var(--color-neutral-700);
+    --color-text-muted: var(--color-neutral-400);
+    --color-text-heading: oklch(from var(--color-accent) 0.2 c h);
+    --color-text-body: oklch(from var(--color-accent) 0.1 c h);
+}
+
+@layer base {
+    body {
+        background: var(--color-page);
+        color: var(--color-text-body);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: var(--color-text-heading);
+    }
 }
