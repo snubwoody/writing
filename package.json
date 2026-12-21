@@ -18,6 +18,7 @@
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
+        "cspell": "^10.7.0",
         "prettier": "3.10.3",
         "prettier-plugin-astro": "1.1.2",
         "tailwindcss": "^4.3.5"
