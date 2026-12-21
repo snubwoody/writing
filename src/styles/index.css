@@ -28,6 +28,8 @@
     --color-text-muted: var(--color-neutral-400);
     --color-text-heading: oklch(from var(--color-accent) 0.2 c h);
     --color-text-body: oklch(from var(--color-accent) 0.1 c h);
+
+    --color-border-neutral-0: var(--color-neutral-200);
 }
 
 @layer base {
