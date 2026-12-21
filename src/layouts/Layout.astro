@@ -1,6 +1,7 @@
 ---
 import "@styles/index.css";
 import Navbar from "@components/Navbar.astro";
+import { Font } from "astro:assets";
 
 const { title = "Writing | Wakunguma Kalimukwa" } = Astro.props;
 ---
@@ -13,10 +14,13 @@ const { title = "Writing | Wakunguma Kalimukwa" } = Astro.props;
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
         <title>{title}</title>
+        <Font cssVariable="--font-work-sans" />
     </head>
     <body>
-        <Navbar />
-        <slot />
+        <div>
+            <Navbar />
+            <slot />
+        </div>
     </body>
 </html>
 
@@ -28,7 +32,15 @@ const { title = "Writing | Wakunguma Kalimukwa" } = Astro.props;
     }
 
     body {
+        padding-inline: 32px;
+    }
+
+    div {
         display: grid;
         grid-template-rows: auto 1fr;
+        max-width: 90ch;
+        margin-inline: auto;
+        width: 100%;
+        height: 100%;
     }
 </style>

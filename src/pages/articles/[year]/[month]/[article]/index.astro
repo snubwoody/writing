@@ -27,13 +27,25 @@ if (!post) {
     return Astro.redirect("/404");
 }
 
+const formatter = new Intl.DateTimeFormat("default", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+});
+const date = formatter.format(Temporal.PlainDate.from(post.data.published));
+
 const { Content } = await render(post);
 ---
 
 <Layout>
-    <main class=".main">
-        <header>
-            <h1 class="text-4xl">{post.data.title}</h1>
+    <main>
+        <header class="mb-2 space-y-1">
+            <h1 class="text-xl md:text-5xl font-medium">{post.data.title}</h1>
+            <div class="flex gap-1 items-center text-text-muted">
+                <p class="text-text-muted">Wakunguma Kalimukwa</p>
+                <div>—</div>
+                <p class="text-text-muted">{date}</p>
+            </div>
         </header>
         <article>
             <Content />
