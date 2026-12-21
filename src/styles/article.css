@@ -1,31 +1,28 @@
 @import "index.css";
 
-article {
-    p {
-        margin-bottom: 1rem;
-    }
+@layer base {
+    article {
+        p {
+            margin-bottom: 1rem;
+        }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        margin-bottom: 0.75rem;
-        color: var(--color-text-heading);
-    }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin-bottom: 0.75rem;
+            color: var(--color-text-heading);
+        }
 
-    a {
-        display: inline;
-    }
+        a {
+            display: inline;
+        }
 
-    a {
-        color: var(--color-accent);
-        text-decoration: underline;
-    }
-
-    blockquote {
-        padding: 16px;
-        border-left: 3px solid var(--color-border-accent);
+        a {
+            color: var(--color-accent);
+            text-decoration: underline;
+        }
     }
 }
