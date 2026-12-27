@@ -36,6 +36,7 @@
     body {
         background: var(--color-page);
         color: var(--color-text-body);
+        @apply text-base;
     }
 
     h1,

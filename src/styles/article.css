@@ -29,5 +29,10 @@
             padding-left: 12px;
             border-left: 5px solid var(--color-accent);
         }
+
+        h2 {
+            font-size: var(--text-4xl);
+            line-height: var(--text-2xl--line-height);
+        }
     }
 }
