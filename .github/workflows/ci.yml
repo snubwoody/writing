@@ -39,7 +39,7 @@ jobs:
           runtime: node@latest
           cache: true
       - run: pnpm install
-      - run: pnpm cspell **/*.md
+      - run: pnpm cspell **/*.{md,mdx}
   pass:
     runs-on: ubuntu-latest
     needs: [build, format, spell-check]

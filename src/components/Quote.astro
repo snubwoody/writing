@@ -1,0 +1,50 @@
+---
+type Props = {
+    author: string;
+    source: string;
+};
+
+const { author, source }: Props = Astro.props;
+---
+
+<figure>
+    <blockquote>
+        <p class="inline">“”</p>
+        <div class="inline">
+            <slot />
+        </div>
+    </blockquote>
+    <figcaption>
+        <p class="source">{source}</p>
+        <p class="author">{author}</p>
+    </figcaption>
+</figure>
+
+<style>
+    figure {
+        padding-inline: 16px;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    blockquote,
+    .source {
+        font-style: italic;
+    }
+
+    .source,
+    .author {
+        color: var(--color-text-neutral);
+    }
+
+    figcaption {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+
+        p {
+            margin: 0;
+        }
+    }
+</style>
